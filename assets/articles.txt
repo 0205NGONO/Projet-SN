@@ -1,0 +1,10 @@
+# Articles de l'épicerie, lus par src/interaction/Articles.h.
+# Une ligne par article : nom;prix_fcfa;longueur_m;hauteur_m;profondeur_m;x_m;y_m;z_m;rayon;quantite
+# Repère : X de gauche à droite le long de la façade, Z de la façade vers le fond
+# (voir docs/PIECE.md). Positions sur l'étagère du fond (Z = 3,55) et sur
+# l'étagère de droite (X = 5,75).
+baguette;150;0.50;0.08;0.08;1.00;1.20;3.55;pain;12
+lait;600;0.10;0.25;0.10;3.20;1.60;3.55;boissons;20
+riz;1000;0.20;0.30;0.12;4.40;0.80;3.55;cereales;15
+tomates;450;0.10;0.10;0.12;5.75;1.20;2.60;conserves;24
+savon;300;0.09;0.04;0.06;5.75;1.60;3.20;hygiene;30

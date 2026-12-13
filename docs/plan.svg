@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="580" viewBox="0 0 790 580" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<text x="90.0" y="34" font-size="20" font-weight="bold" fill="#222">Épicerie VR-11 : plan coté (1 m = 100 px)</text>
+<rect x="90.0" y="90.0" width="590.0" height="370.0" fill="#f2ece2" stroke="#c9bda9" stroke-width="1"/>
+<rect x="90.0" y="70.0" width="112.0" height="20.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="358.0" y="70.0" width="58.0" height="20.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="572.0" y="70.0" width="108.0" height="20.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="202.0" y="70.0" width="156.0" height="20.0" fill="none" stroke="#8a7b63" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="416.0" y="70.0" width="156.0" height="20.0" fill="none" stroke="#8a7b63" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="70.0" y="90.0" width="20.0" height="79.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="70.0" y="259.0" width="20.0" height="201.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="70.0" y="169.0" width="20.0" height="90.0" fill="#eaf4fb" stroke="#2d6fa8" stroke-width="2"/>
+<rect x="90.0" y="460.0" width="590.0" height="20.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="680.0" y="70.0" width="20.0" height="410.0" fill="#d8cbb6" stroke="#8a7b63" stroke-width="1"/>
+<rect x="210.0" y="311.0" width="254.0" height="46.0" fill="#c79a63" stroke="#6b4d2a" stroke-width="1"/>
+<text x="337.0" y="338.0" font-size="13" fill="#2b1c0c" text-anchor="middle">comptoir 2,54 × 0,46 m</text>
+<rect x="90.0" y="430.0" width="484.0" height="30.0" fill="#b9c6cd" stroke="#5d6f78" stroke-width="1"/>
+<line x1="312.0" y1="430.0" x2="312.0" y2="460.0" stroke="#5d6f78" stroke-width="1"/>
+<rect x="650.0" y="307.0" width="30.0" height="153.0" fill="#b9c6cd" stroke="#5d6f78" stroke-width="1"/>
+<text x="96.0" y="448.0" font-size="12" fill="#24343b">étagères 2,22 + 2,62 m</text>
+<text x="665.0" y="385.0" font-size="11" fill="#24343b" transform="rotate(-90 665.0 385.0)">étagère 1,53 m</text>
+<rect x="507.0" y="310.0" width="138.0" height="60.0" fill="#e3c07a" stroke="#8a6a2c" stroke-width="1"/>
+<text x="576.0" y="346.0" font-size="11" fill="#4a3610" text-anchor="middle">caisse à pain 1,38 m</text>
+<rect x="530.0" y="188.0" width="100.0" height="8.0" fill="#1e63c8" stroke="none" />
+<text x="532.0" y="180.0" font-size="12" fill="#1e63c8">mètre virtuel 1,00 m</text>
+<text x="280.0" y="60.0" font-size="11" fill="#555" text-anchor="middle">porte 1,56 m</text>
+<text x="494.0" y="60.0" font-size="11" fill="#555" text-anchor="middle">porte 1,56 m</text>
+<text x="100.0" y="285.0" font-size="11" fill="#2d6fa8" text-anchor="start">fenêtre 0,90 × 0,67 m</text>
+<text x="95.0" y="60.0" font-size="11" fill="#555">façade / entrée</text>
+<line x1="90.0" y1="530.0" x2="680.0" y2="530.0" stroke="#333" stroke-width="1"/>
+<line x1="90.0" y1="518.0" x2="90.0" y2="542.0" stroke="#333" stroke-width="1"/>
+<line x1="680.0" y1="518.0" x2="680.0" y2="542.0" stroke="#333" stroke-width="1"/>
+<text x="385.0" y="550.0" font-size="14" fill="#222" text-anchor="middle">5,90 m</text>
+<line x1="750.0" y1="90.0" x2="750.0" y2="460.0" stroke="#333" stroke-width="1"/>
+<text x="770.0" y="275.0" font-size="14" fill="#222" text-anchor="middle" transform="rotate(90 770.0 275.0)">3,70 m</text>
+<text x="90.0" y="562.0" font-size="12" fill="#555">hauteur 3,00 m — portes 1,90 m — fenêtre bas 1,60 m</text>
+</svg>
