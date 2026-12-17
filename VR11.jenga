@@ -1,0 +1,30 @@
+# VR-11 — l'épicerie où un enfant apprend à faire les courses.
+# Projet de l'UE : NKRenderer pour la scène, deux yeux rendus côte à côte.
+#
+# Le kit R3D (version 1.1.0) est fourni dans Resources/R3D : il contient
+# NKRenderer ET NKXR dans une seule livraison. Un seul chargement, une seule
+# fonction d'usage : user3d().
+#
+# Jenga 2.8.2 (celle de la machine) ne connait pas loadkit() : le fichier du
+# kit documente useconfig() pour les Jenga plus anciens.
+#
+# Les archives du kit sont construites avec clang et la bibliotheque C++
+# libc++ (voir KIT.txt). La chaine clang de MSYS2 utilise libstdc++ par
+# defaut : on demande donc libc++ explicitement, sinon l'edition de liens
+# echoue sur des symboles std::__1 introuvables.
+from Jenga import *
+
+with workspace("VR11", location="."):
+    configurations(["Debug", "Release"])
+    useconfig("Resources/R3D/R3D.jenga")
+    with project("VR11"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        # Jenga cherche un motif de fichier de facon RECURSIVE : « src/main.cpp »
+        # ramenait aussi les exemples du kit (Resources/R3D/Exemples/*/src/main.cpp),
+        # et le lien echouait sur plusieurs nkmain et plusieurs WinMain.
+        # Le chemin complet, donne par le workspace, ne peut designer qu'un fichier.
+        files(["%{prj.location}/src/main.cpp"])
+        user3d()

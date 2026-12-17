@@ -1,6 +1,7 @@
 #pragma once
 // Description de la pièce. Unités : mètres (1 m dans la scène = 1 m réel).
-// Les cotes viennent de Mesures.txt et de docs/PIECE.md.
+// Les cotes viennent du relevé de NKENGUE BIDZANGA Ines Bertille
+// (docs/releve-mesures-ines.txt) et de docs/PIECE.md.
 // Repère : X de gauche à droite le long de la façade (5,90 m),
 //          Z de la façade vers le fond (3,70 m), Y vers le haut.
 
@@ -127,7 +128,7 @@ inline void ConstruirePiece(Piece& p) {
     AjouterBloc(p.meubles, p.nbMeubles, 5, BlocEntre(4.17f, 5.55f, 0.f, 1.30f, 2.20f, 2.80f)); // caisse à pain
 }
 
-// La pièce mesurée par l'équipe : l'épicerie de VR-11.
+// La pièce que nous avons mesurée : l'épicerie de VR-11.
 inline Piece PieceEpicerie() {
     Piece p;
     p.longueur = 5.90f;

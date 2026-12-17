@@ -1,47 +1,55 @@
 # Décisions
 
-Une décision par semaine au moins : le problème, deux options, le choix, la raison. Les décisions sont datées et ne sont pas réécrites.
+Nous notons ici une décision par semaine au moins : le problème, deux options, le choix et la raison. Chaque décision est datée et nous ne la réécrivons pas ensuite.
 
 ## S1 — 30 novembre au 6 décembre 2026
 
 ### D1.1 — Quel kit prendre
 
-- **Problème** : le projet demande NKXR, NKRenderer, NKRHI et NKAudio. Trois façons de les obtenir sont proposées.
+- **Problème** : le projet demande NKXR, NKRenderer, NKRHI et NKAudio, et trois façons de les obtenir nous sont proposées.
 - **Option A** : charger chaque kit séparément (NKXR seul, puis NKRenderer, puis NKRHI).
-- **Option B** : prendre le kit R3D 1.1.0, qui réunit les quatre et fournit un exemple VR.
-- **Choix** : option B, R3D 1.1.0 du 11 décembre 2026.
-- **Raison** : le sujet l'impose pour éviter les mélanges de versions ; l'exemple VR montre la boucle fenêtre → appareil → rendu → image, et le mode d'emploi est en français. Une seule version à déclarer dans le README.
+- **Option B** : prendre le kit R3D 1.1.0, qui réunit les quatre et vient avec un exemple VR.
+- **Choix** : option B, le R3D 1.1.0 du 11 décembre 2026.
+- **Raison** : le sujet l'impose pour éviter les mélanges de versions. L'exemple VR nous a montré la boucle complète, fenêtre puis appareil puis rendu puis image, et le mode d'emploi est en français. Il n'y a aussi qu'une seule version à déclarer dans le README.
 
 ### D1.2 — Le repère de la pièce
 
-- **Problème** : les mesures sont données sans repère ; il faut un repère unique pour le plan, le code et les photos.
-- **Option A** : placer l'origine au centre du sol (comme l'exercice 4 du chapitre 4).
+- **Problème** : les mesures sont données sans repère, et nous avons besoin d'un repère unique pour le plan, pour le code et pour les photos.
+- **Option A** : placer l'origine au centre du sol, comme dans l'exercice 4 du chapitre 4.
 - **Option B** : placer l'origine au coin intérieur gauche de la porte d'entrée, X le long de la façade vers la droite, Z de la façade vers le fond, Y vers le haut.
 - **Choix** : option B.
-- **Raison** : les mesures partent de l'entrée (« à 2,26 m de l'entrée », « à 79 cm de l'entrée »). L'origine à l'entrée rend chaque cote lisible sans addition. Le choix de mettre la façade en X vient des portes : deux portes de 1,56 m, un montant de 0,58 m et un retour de 1,12 m ne tiennent que sur les 5,90 m, pas sur les 3,70 m. Le mètre virtuel et les murs se vérifient directement en X, Y, Z.
+- **Raison** : nos mesures partent de l'entrée (« à 2,26 m de l'entrée », « à 79 cm de l'entrée »), et avec l'origine à l'entrée chaque cote se lit sans addition. C'est la façade qui porte les portes qui nous a décidées : deux portes de 1,56 m, un montant de 0,58 m et un retour de 1,12 m ne tiennent que sur les 5,90 m, pas sur les 3,70 m. Le mètre virtuel et les murs se vérifient ensuite directement en X, Y et Z.
 
 ## S2 — 7 au 13 décembre 2026
 
 ### D2.1 — Le mode de déplacement
 
-- **Problème** : l'enfant doit parcourir une pièce de 5,90 m sur 3,70 m sans casque, et le confort compte autant que la vitesse.
+- **Problème** : l'enfant doit parcourir une pièce de 5,90 m sur 3,70 m sans casque, et son confort compte autant que la vitesse.
 - **Option A** : déplacement continu à vitesse réglable.
-- **Option B** : déplacement par crans (téléportation courte, 50 cm par appui), avec demi-tour par crans de 45°.
-- **Choix** : option B pour le jalon 2, l'option A reste dans le code (`ModeDeplacement::CONTINU`) et sera comparée au jalon 4.
-- **Raison** : le pas court supprime l'accélération, principale cause du mal du transport ; chaque cran laisse une image stable, et l'enfant garde le contrôle. La comparaison mesurée des deux modes est prévue au jalon 4, avec le protocole écrit avant la première passation.
+- **Option B** : déplacement par crans, une courte téléportation de 50 cm par appui, avec un demi-tour par crans de 45°.
+- **Choix** : option B pour le jalon 2. L'option A reste dans le code (`ModeDeplacement::CONTINU`) et nous la comparerons au jalon 4.
+- **Raison** : le pas court supprime l'accélération, qui est la première cause du mal du transport, et chaque cran laisse une image stable, ce qui laisse à l'enfant le temps de regarder. La comparaison des deux modes est prévue au jalon 4, avec un protocole écrit avant la première passation.
 
 ### D2.2 — D'où viennent les cinq objets
 
-- **Problème** : le minimum demande cinq objets chargés depuis des fichiers, saisis, posés et déplacés.
-- **Option A** : cinq fichiers de modèle 3D (`.obj`) exportés par l'équipe.
-- **Option B** : un fichier de données `assets/articles.txt` qui décrit les cinq articles (nom, prix, dimensions, position, rayon) ; chaque article est dessiné avec des cubes du kit.
-- **Choix** : option B pour les jalons 1 et 2 ; l'option A viendra si le temps le permet.
-- **Raison** : le sujet demande déjà de lire les articles et leurs prix dans un fichier. Un seul fichier tient les prix, les tailles et les places, se corrige sans reconstruire, et permet de vérifier la scène au centimètre. Les cubes du kit sont les seuls maillages sûrs tant que le chargeur de modèles n'est pas branché.
+- **Problème** : le minimum demande cinq objets chargés depuis des fichiers, puis saisis, posés et déplacés.
+- **Option A** : cinq fichiers de modèle 3D (`.obj`) que nous exportons nous-mêmes.
+- **Option B** : un fichier de données `assets/articles.txt` qui décrit les cinq articles (nom, prix, dimensions, position, rayon), chaque article étant dessiné avec des cubes du kit.
+- **Choix** : option B pour les jalons 1 et 2. L'option A viendra si nous en avons le temps.
+- **Raison** : le sujet nous demande déjà de lire les articles et leurs prix dans un fichier. Un seul fichier tient les prix, les tailles et les places, nous le corrigeons sans reconstruire, et nous vérifions la scène au centimètre. Les cubes du kit sont les seuls maillages sûrs tant que le chargeur de modèles n'est pas branché.
 
 ### D2.3 — Comment prendre un objet
 
-- **Problème** : les petits objets sont serrés sur les rayons ; il faut une prise simple et prévisible, sans manette.
-- **Option A** : viser un objet et cliquer.
+- **Problème** : les petits objets sont serrés sur les rayons, et il faut une prise simple, prévisible et sans manette.
+- **Option A** : viser un objet à la souris et cliquer.
 - **Option B** : prendre l'objet le plus proche de la main, dans la longueur du bras (55 cm), avec un appui sur `ESPACE`.
 - **Choix** : option B.
-- **Raison** : la main est visible dans la scène (un petit cube vert) ; la règle du plus proche est la même que dans l'exercice 7 du chapitre 9, déjà comprise par l'équipe. La portée de 55 cm est la longueur du bras depuis l'épaule ; 15 cm auraient obligé à coller l'œil au rayon, car le corps s'arrête à 30 cm du mur. La règle ne dépend pas de la précision de la souris.
+- **Raison** : la main est visible dans la scène, c'est le petit cube vert, et la règle du plus proche est celle de l'exercice 7 du chapitre 9, que nous avions déjà comprise. Nous avons pris 55 cm parce que c'est la longueur du bras depuis l'épaule ; avec 15 cm, il aurait fallu coller l'œil au rayon, car le corps s'arrête à 30 cm du mur. Cette règle ne dépend pas de la précision de la souris, ce qui compte pour un enfant.
+
+### D2.4 — Quelle chaîne de construction pour le kit
+
+- **Problème** : le kit R3D 1.1.0 est fabriqué avec clang 18 et libc++, tandis que notre poste a Jenga 2.8.2, clang 21 et libc++ 21 de MSYS2. Le premier lien échoue.
+- **Option A** : forcer libc++ avec le clang 21 de MSYS2 (`-stdlib=libc++`).
+- **Option B** : construire avec llvm-mingw 18, la chaîne du kit, et charger le kit par `useconfig`.
+- **Choix** : option B, llvm-mingw 18.1.8, qui était déjà sur le poste.
+- **Raison** : l'option A échoue sur `std::__1::bad_function_call` défini deux fois, parce que les archives du kit portent déjà une partie de libc++ ; elle ne donne de toute façon pas la même bibliothèque que le kit. L'option B donne le compilateur du constructeur du kit, donc les mêmes symboles. Comme notre Jenga 2.8.2 ne connaît pas `loadkit()`, le fichier de projet appelle `useconfig("Resources/R3D/R3D.jenga")`, la forme que le kit documente pour les Jenga plus anciens.
