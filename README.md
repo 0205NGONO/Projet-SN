@@ -1,35 +1,65 @@
 # VR-11 : l'épicerie où un enfant apprend à faire les courses
 
-L'enfant reçoit une liste et une somme, prend les articles dans les rayons et passe à la caisse ; la caisse dit si le budget tient et rend la monnaie. L'application sert à un enfant de neuf ou dix ans qui apprend à faire les courses dans une épicerie de quartier, sans avoir jamais mis de casque. Elle se lance dans le simulateur, sans casque.
+Nous avons choisi une petite épicerie de quartier comme lieu du projet. L'enfant qui s'y promène reçoit une liste et une somme, prend les articles dans les rayons et passe à la caisse ; la caisse lui dit si son budget tient et lui rend la monnaie. Il a neuf ou dix ans, il apprend à faire les courses et il n'a jamais mis de casque. C'est pourquoi tout se passe dans le simulateur, sans casque, avec deux images côte à côte et un déplacement par petits pas.
+
+La pièce est décrite dans `docs/PIECE.md`, avec son plan et ses photos. Nous avons relevé les cotes sur place, au mètre ruban.
+
+## Ce qu'il faut sur la machine
+
+1. **Le kit R3D 1.1.0** (11 décembre 2026). Il n'est pas dans le dépôt : il pèse 348 Mo et c'est l'UE qui le fournit. Il faut donc le télécharger sur la page des versions du dépôt des kits, puis poser le dossier `R3D` dans `Resources/` :
+
+   https://github.com/Rihen-Universe/Nkentseu-Kits/releases
+
+   Le fichier à prendre est `R3D-1.1.0-windows-x86_64-clang18-libcxx-statique.zip`. Une fois posé, `Resources/R3D/KIT.txt` dit ce que le kit contient et ce qu'il demande.
+
+2. **Le compilateur du kit : llvm-mingw 18** (clang 18 avec libc++, la chaîne de NKCode). C'est celui qui nous a servi. Nous avons essayé les autres, et aucun ne lie les bibliothèques du kit : MSVC, gcc et le clang 21 de MSYS2 finissent sur des symboles `std::__1` introuvables ou définis deux fois.
+
+3. **Jenga.** Le kit a été fabriqué avec Jenga 2.12.1, alors que nous avons la 2.8.2. Cette version ne connaît pas `loadkit()`, donc le fichier de projet appelle `useconfig("Resources/R3D/R3D.jenga")`, la forme que le kit documente pour les Jenga plus anciens. Si vous avez Jenga 2.12 ou plus, remplacez cette ligne par `loadkit("Resources/R3D")`.
 
 ## Construire
 
-Le kit n'est pas recopié dans le dépôt.
-
-1. Télécharger **R3D 1.1.0** (11 décembre 2026) sur la page des versions du dépôt des kits :
-   https://github.com/Rihen-Universe/Nkentseu-Kits/releases
-   Prendre `R3D-1.1.0-windows-x86_64-clang18-libcxx-statique.zip`.
-2. Extraire l'archive à côté du dépôt (dossier `R3D/`).
-3. Copier le fichier de projet de l'exemple VR du kit (`R3D/ExempleVR/projet.jenga`) à la racine, et garder la ligne `files(["src/**.cpp"])` avec `src` en dossier d'inclusion.
-4. À la racine :
+Il faut se placer à la racine du dépôt, dans un terminal où `clang++` est celui de llvm-mingw 18 :
 
 ```
-jenga build
+set PATH=D:\llvm-mingw-20240619-ucrt-x86_64\bin;%PATH%
+jenga build --config Debug
+jenga build --config Release
 ```
+
+Le fichier de projet est `VR11.jenga`. Deux choses nous ont coûté du temps et valent la peine d'être dites :
+
+- les sources sont nommées par leur chemin complet (`%{prj.location}/src/main.cpp`), parce que Jenga cherche un motif de façon récursive : avec `src/**.cpp`, il ramenait aussi les deux exemples du kit (`Resources/R3D/Exemples/*/src/main.cpp`) et le lien échouait sur plusieurs `nkmain` et plusieurs `WinMain` ;
+- le kit copie lui-même les nuanceurs, les tables LTC et le compilateur DXC à côté de l'exécutable après chaque construction. Ce n'est pas notre code, il n'y a rien à ajouter.
+
+L'exécutable se trouve ensuite dans `Build/Bin/Debug-Windows/VR11/VR11.exe` (ou dans `Release-Windows` pour la version Release).
 
 ## Lancer
 
-Mode simulateur, sous Windows :
+Il faut lancer l'exécutable depuis la racine du dépôt, sinon `assets/articles.txt` n'est pas trouvé :
 
 ```
-Build/Bin/Debug-Windows/ProjetSN/ProjetSN.exe
+Build\Bin\Release-Windows\VR11\VR11.exe
 ```
 
-Touches : `W` `S` avancer et reculer, `A` `D` pas de côté, `Q` `E` tourner d'un cran, `ESPACE` prendre ou poser l'objet visé, `ÉCHAP` fermer. Les noms de touches sont à vérifier dans `NKEvent/NkKeyboardEvent.h` du kit.
+Une fenêtre de 1280 × 720 s'ouvre : l'image de l'œil gauche à gauche, celle de l'œil droit à droite. L'application mesure ses 500 premières images, écrit `cadence.txt`, `oeil-gauche.png` et `oeil-droit.png`, puis se ferme toute seule. Si on appuie sur `ÉCHAP` avant la fin, elle s'arrête plus tôt et le rapport dit que la passe est incomplète.
+
+Les touches sont les suivantes : `W` et `S` avancent et reculent d'un cran de 50 cm, `A` et `D` font un pas de côté, `Q` et `E` tournent d'un cran de 45°, `ESPACE` prend ou pose l'objet le plus proche de la main, à 55 cm au plus. La souris fait tourner la tête et `ÉCHAP` ferme la fenêtre. Ces noms viennent de `NKEvent/NkKeyboardEvent.h` du kit (`NkKey::NK_W`, `NK_SPACE`, `NK_ESCAPE`).
+
+## Ce que nous avons vérifié les 13 et 17 décembre 2026
+
+Sur notre poste de travail (nom `NAAMF`, Intel Core i7-11850H, NVIDIA RTX A3000 Laptop, Windows 11 Professionnel) :
+
+- les deux configurations construisent, `Debug` et `Release`, une sur une à chaque fois ;
+- l'application se lance, affiche les deux yeux, écrit les deux captures et se ferme seule ;
+- la passe de 500 images donne 18,177 ms par image en `Release` le 13 décembre, 17,343 ms le 17 décembre avec la même méthode, et 18,476 ms en `Debug` (les détails sont dans `MESURES.md`) ;
+- le rapport du programme donne 12 murs, 5 meubles, un écart de cotes de 0,00 cm, 5 articles et un écart pupillaire de 63 mm, réglable ;
+- sur les captures du 17 décembre, nous voyons la pièce, le comptoir, trois articles jaunes et le cube vert de la main ; les articles sont des cubes du kit posés aux dimensions de `assets/articles.txt`, pas des modèles 3D, donc ils ne se distinguent pas encore les uns des autres à l'écran (voir D2.2).
+
+Cette mesure ne dit pas tout : la synchronisation verticale est active, donc les 18,18 ms suivent le rythme de l'écran et non le coût réel du calcul. Nous la gardons comme point de départ pour le jalon 4.
 
 ## Version du kit
 
-NKXR : **R3D 1.1.0** (NKXR + NKRenderer + NKRHI + NKAudio, publié le 11 décembre 2026 ; demande NKCode 1.7.2 ou plus récent).
+R3D **1.1.0** (NKXR + NKRenderer + NKRHI + NKAudio, publié le 11 décembre 2026, fabriqué avec Jenga 2.12.1, clang 18 et libc++).
 
 ## Vidéo
 

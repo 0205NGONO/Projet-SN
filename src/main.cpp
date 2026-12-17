@@ -11,7 +11,7 @@
 // ÉCHAP : fermer
 
 #include "NKWindow/NKMain.h"
-#include "NKWindow/NKWindow.h"
+#include "NKWindow/Core/NkWindow.h"
 #include "NKEvent/NkEventSystem.h"
 #include "NKEvent/NkKeyboardEvent.h"
 #include "NKEvent/NkWindowEvent.h"
@@ -347,7 +347,8 @@ int nkmain(const NkEntryState&) {
                         if (saisie.Prendre(etat.catalogue, etat.places, tete.PositionMain()))
                             std::printf("prise : %s\n", etat.catalogue.articles[saisie.tenu].nom);
                         else
-                            std::printf("prise ratee : aucun article a moins de 15 cm\n");
+                            std::printf("prise ratee : aucun article a moins de %.0f cm\n",
+                                        saisie.portee * 100.f);
                     } else {
                         const int i = saisie.Relacher(piece, etat.places);
                         if (i >= 0)
@@ -403,7 +404,11 @@ int nkmain(const NkEntryState&) {
     window.ClipMouseToClient(false);
     window.ShowMouse(true);
 
+    // Le nom de la machine : MESURE_MACHINE si l'utilisateur le donne, sinon
+    // le nom du poste sous Windows. Une mesure sans machine ne compte pas.
     const char* machine = std::getenv("MESURE_MACHINE");
+    if (machine == nullptr || machine[0] == '\0')
+        machine = std::getenv("COMPUTERNAME");
     if (!cadence.EcrireRapport("cadence.txt", machine))
         std::fprintf(stderr, "Impossible d'ecrire cadence.txt\n");
     else

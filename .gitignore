@@ -1,0 +1,20 @@
+# Construction
+Build/
+.jenga-cache/
+
+# Le kit R3D (348 Mo) ne se dépose pas : il se télécharge et se pose dans Resources/ (voir README)
+Resources/R3D/
+
+# Sorties de l'application (écrites à chaque passe de 500 images)
+cadence.txt
+oeil-gauche.png
+oeil-droit.png
+logs/
+
+# Photos originales, conservées hors du dépôt (les formats réduits sont dans docs/photos)
+Salle/
+Salle.zip
+
+# Systèmes
+.DS_Store
+Thumbs.db
