@@ -38,8 +38,23 @@ La cadence complète reste à ≈17 ms dans tous les modes : une attente dans la
 - **Optimisation** : `--optim` coupe quatre sous-systèmes inutiles à la scène (ombres, post-traitement, effets, animation). Deux yeux : 0,847 → **0,555 ms**, soit **0,292 ms gagnés (34 %)** ; un œil : 0,482 → 0,399 ms (17 %). La cadence complète ne bouge pas, car l'attente de la fenêtre masque ce gain ; le rendu réel descend de 16,756 à 16,607 ms.
 - Ce que ces chiffres ne disent pas : la cadence complète reste fixée par la boucle de la fenêtre (≈17 ms). Pour voir le gain des yeux dans la cadence, il faudrait mesurer avec l'attente retirée, ce que le kit ne permet pas à ce jour.
 
+## Prédiction de pose, active puis inactive (minimum 3) — 24/12/2026, poste `NAAMF`
+
+Même machine et même build Release que le jalon 4 (poste `NAAMF` : Intel Core i7-11850H, Intel UHD Graphics + NVIDIA RTX A3000 Laptop, Windows 11 Professionnel). Cinq cents images par passe, tête fixe, deux yeux 640 × 720, sans synchronisation verticale (`--vsync 0`), au cas où. La passe active est lancée en premier avec `--prediction`, la passe inactive ensuite sans cette option.
+
+**Méthode.** La prédiction utilise l'outil du kit NKXR (`NKXR/NkXrPose.h`), dans `src/piece/Prediction.h` : la vitesse angulaire et la vitesse linéaire sont calculées entre les deux dernières poses de la tête, puis la pose est extrapolée de 17 ms (une image à 60 Hz) avec `NkXrTimedPose::PredictAt`. Quand `--prediction` est donné, les deux yeux sont rendus avec la pose prédite ; sans l'option, avec la pose mesurée. Un chronomètre mesure le seul appel de prédiction, image par image. Au démarrage, la passe active vérifie l'outil : une rotation de 1 rad/s sur 17 ms avance le lacet de 0,017 rad (`1.017 rad (attendu 1.017)` au rapport).
+
+| Passe | Cadence complète | Temps de rendu | Yeux seuls | Calcul de la prédiction |
+|-------|------------------|----------------|------------|-------------------------|
+| active (`--prediction`) | 17,232 ms | 16,590 ms | 0,786 ms | **0,0072 ms** (7,2 µs) |
+| inactive | 17,281 ms | 16,669 ms | 0,866 ms | 0 ms |
+
+- **Ce que la prédiction coûte** : 0,0072 ms par image (7,2 µs), mesuré autour du seul appel. C'est moins de 0,05 % d'une image.
+- **Ce qu'elle change à la cadence** : rien de visible. La passe active donne 17,232 ms contre 17,281 ms pour l'inactive, soit 0,049 ms d'écart, dans le bruit des passes (la passe inactive de ce jour est à 0,08 ms de la passe `stereo` du jalon 4). La cadence complète reste fixée par l'attente de la fenêtre (≈17 ms).
+- **Ce que cette mesure ne dit pas** : le protocole garde la tête fixe, donc la vitesse est nulle et la pose prédite est égale à la pose mesurée. La passe mesure le coût du calcul et montre que la cadence ne bouge pas ; l'effet d'avance sur l'image (17 ms) se voit à la souris quand la tête tourne, mais nous ne l'avons pas mesuré en mouvement. Les deux journaux bruts sont gardés dans `logs/` et les valeurs sont dans `cadence.txt`.
+
 ## Ce que la mesure du 13/12/2026 dit, et ce qu'elle ne dit pas
 
 - La fenêtre est en synchronisation verticale (`vsync = true` dans `src/main.cpp`). Les 18,18 ms suivent donc le rythme de l'écran, pas le coût du calcul. Nous gardons cette valeur comme référence pour le jalon 4, sans en tirer de conclusion sur les 90 images par seconde.
 - Pour comparer nos deux machines, il faut garder la même configuration (Release), la même taille d'yeux (640 × 720) et la tête fixe.
-- Au jalon 3, nous ajouterons ici la mesure de la prédiction de pose, active puis inactive. Elle n'est pas encore faite.
+- La prédiction de pose, active puis inactive, est mesurée le 24/12/2026 ; voir la section « Prédiction de pose, active puis inactive » ci-dessus.

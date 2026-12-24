@@ -19,6 +19,7 @@
 //   --mono            un seul œil (l'image gauche est copiée à droite)
 //   --vsync 0|1       1 = synchronisation verticale (défaut), 0 = sans attente
 //   --optim           coupe ombres, post-traitement, effets et animation
+//   --prediction      prediction de pose active (NKXR, 17 ms d'avance)
 
 #include "NKWindow/NKMain.h"
 #include "NKWindow/Core/NkWindow.h"
@@ -42,6 +43,7 @@
 #include "piece/Piece.h"
 #include "piece/Tete.h"
 #include "piece/Cadence.h"
+#include "piece/Prediction.h"
 #include "interaction/Articles.h"
 #include "interaction/Saisie.h"
 #include "interaction/Deplacement.h"
@@ -262,6 +264,7 @@ int nkmain(const NkEntryState& state) {
     bool mono = false;
     bool vsync = true;
     bool optim = false;
+    bool predictionActive = false;
     const auto& args = state.GetArgs();
     for (int i = 1; i < args.Size(); ++i) {
         const NkString& a = args[i];
@@ -269,6 +272,8 @@ int nkmain(const NkEntryState& state) {
             mono = true;
         } else if (a == "--optim") {
             optim = true;
+        } else if (a == "--prediction") {
+            predictionActive = true;
         } else if (a == "--vsync" && i + 1 < args.Size()) {
             vsync = !(args[++i] == "0");
         } else if (a == "--images" && i + 1 < args.Size()) {
@@ -401,12 +406,23 @@ int nkmain(const NkEntryState& state) {
 
     Deplacement deplacement;
     Saisie saisie;
+    PredictionPose prediction;
+    prediction.active = predictionActive;
+    if (prediction.active) {
+        float attendu = 0.f;
+        const float predit = PredictionPose::Verifier(attendu);
+        std::printf("prediction : verification 1.000 rad/s, avance 17 ms -> %.3f rad (attendu %.3f)\n",
+                    predit, attendu);
+    }
+
     Cadence cadence;
     cadence.objectif = objectif;
-    std::snprintf(cadence.mode, sizeof(cadence.mode), "%s%s",
-                  mono ? "mono" : "stereo", optim ? "+optim" : "");
+    std::snprintf(cadence.mode, sizeof(cadence.mode), "%s%s%s",
+                  mono ? "mono" : "stereo", optim ? "+optim" : "",
+                  prediction.active ? "+prediction" : "");
     cadence.Demarrer();
     NkChrono horlogeFrame;
+    NkChrono horlogePrediction;
     double dernierMs = horlogeFrame.Elapsed().ToMilliseconds();
 
     bool running = true;
@@ -467,8 +483,17 @@ int nkmain(const NkEntryState& state) {
 
         // La souris fait tourner la tête (lacet).
         deplacement.lacet += static_cast<float32>(NkInput.MouseRawDeltaX()) * 0.0025f;
-        tete.position = {deplacement.position.x, kHauteurYeux, deplacement.position.z};
-        tete.lacet = deplacement.lacet;
+        float lacetUtilise = deplacement.lacet;
+        Point3 positionUtilisee = deplacement.position;
+        if (prediction.active) {
+            const double debutPrediction = horlogePrediction.Elapsed().ToMilliseconds();
+            prediction.Predire(deplacement.lacet, deplacement.position, maintenant,
+                               lacetUtilise, positionUtilisee);
+            cadence.AjouterPrediction(
+                horlogePrediction.Elapsed().ToMilliseconds() - debutPrediction);
+        }
+        tete.position = {positionUtilisee.x, kHauteurYeux, positionUtilisee.z};
+        tete.lacet = lacetUtilise;
         etat.main = tete.PositionMain();
         saisie.Suivre(etat.main, etat.places);
         etat.tenu = saisie.tenu;
@@ -526,9 +551,10 @@ int nkmain(const NkEntryState& state) {
     if (!cadence.EcrireRapport("cadence.txt", machine, vsync))
         std::fprintf(stderr, "Impossible d'ecrire cadence.txt\n");
     else
-        std::printf("cadence : %s, %d images, moyenne %.3f ms, rendu %.3f ms, yeux %.3f ms (cadence.txt)\n",
+        std::printf("cadence : %s, %d images, moyenne %.3f ms, rendu %.3f ms, yeux %.3f ms, prediction %.4f ms (cadence.txt)\n",
                     cadence.mode, cadence.n, cadence.MoyenneMs(),
-                    cadence.MoyenneRenduMs(), cadence.MoyenneOeilsMs());
+                    cadence.MoyenneRenduMs(), cadence.MoyenneOeilsMs(),
+                    cadence.MoyennePredictionMs());
 
     if (!cadence.Terminee())
         std::printf("passe incomplete : %d images sur %d\n", cadence.n, cadence.objectif);

@@ -25,6 +25,7 @@ struct Cadence {
     double sommeRendu = 0.0;
     double sommeStereo = 0.0; // temps des deux yeux seuls
     double sommeMono = 0.0;   // temps d'un œil seul
+    double sommePrediction = 0.0; // calcul de la prédiction de pose (ms)
 
     void Demarrer() {
         dernierMs = horloge.Elapsed().ToMilliseconds();
@@ -33,7 +34,10 @@ struct Cadence {
         sommeRendu = 0.0;
         sommeStereo = 0.0;
         sommeMono = 0.0;
+        sommePrediction = 0.0;
     }
+
+    void AjouterPrediction(double ms) { sommePrediction += ms; }
 
     void DebutRendu() { debutRenduMs = horlogeRendu.Elapsed().ToMilliseconds(); }
 
@@ -53,6 +57,7 @@ struct Cadence {
     double MoyenneRenduMs() const { return n ? sommeRendu / n : 0.0; }
     double MoyenneOeilsMs() const { return n ? sommeStereo / n : 0.0; }
     double MoyenneUnOeilMs() const { return n ? sommeMono / n : 0.0; }
+    double MoyennePredictionMs() const { return n ? sommePrediction / n : 0.0; }
 
     bool Terminee() const { return n >= objectif; }
 
@@ -74,6 +79,7 @@ struct Cadence {
         std::fprintf(f, "rendu_ms=%.4f\n", MoyenneRenduMs());
         std::fprintf(f, "yeux_ms=%.4f\n", MoyenneOeilsMs());
         std::fprintf(f, "oeil_gauche_ms=%.4f\n", MoyenneUnOeilMs());
+        std::fprintf(f, "prediction_ms=%.6f\n", MoyennePredictionMs());
         std::fprintf(f, "objectif=%d\n", objectif);
         const bool ok = std::fclose(f) == 0;
         return ok;

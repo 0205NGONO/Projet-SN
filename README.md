@@ -47,7 +47,7 @@ Les touches sont les suivantes : `W` et `S` avancent et reculent d'un cran de 50
 
 Un panneau lisible est posé sur le comptoir, face à l'entrée : il dit bonjour à Daniel et rappelle les touches. Un « ding » de caisse est placé au comptoir : il se joue au départ et à chaque prise ou pose, plus fort quand la tête s'approche.
 
-Pour mesurer (jalon 4), l'exécutable accepte `--images N`, `--mono` (un seul œil), `--vsync 0|1` et `--optim` (coupe ombres, post-traitement, effets et animation). Le fichier `cadence.txt` donne alors la cadence complète, le temps de rendu et le temps des yeux seuls.
+Pour mesurer, l'exécutable accepte `--images N`, `--mono` (un seul œil), `--vsync 0|1`, `--optim` (coupe ombres, post-traitement, effets et animation) et `--prediction` (prédiction de pose active, 17 ms d'avance avec NKXR). Le fichier `cadence.txt` donne alors la cadence complète, le temps de rendu, le temps des yeux seuls et le temps du calcul de la prédiction.
 
 ## Ce que nous avons vérifié les 13 et 17 décembre 2026
 
@@ -66,6 +66,8 @@ Cette mesure ne dit pas tout : la synchronisation verticale est active, donc les
 Sur le même poste `NAAMF`, en Release, 500 images, tête fixe, sans synchronisation verticale : la cadence complète reste à ≈17 ms (attente de la fenêtre). Le travail de rendu seul donne : deux yeux 0,847 ms, un œil 0,482 ms (le deuxième œil coûte 0,365 ms) ; avec `--optim`, deux yeux 0,555 ms (0,292 ms gagnés, 34 %). Le détail des quatre passes est dans `MESURES.md`.
 
 Sur la capture d'écran de la fenêtre du 24 décembre, le panneau du comptoir affiche ses quatre lignes noires dans le bon sens sur chaque œil.
+
+Prédiction de pose (minimum 3), mesurée le même jour sur le même poste, 500 images, tête fixe, sans synchronisation verticale : la passe active (`--prediction`) coûte 0,0072 ms de calcul par image et donne 17,232 ms de cadence contre 17,281 ms pour la passe inactive. La cadence ne change pas ; le détail est dans `MESURES.md`.
 
 ## Version du kit
 

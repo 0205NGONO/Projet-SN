@@ -38,6 +38,14 @@ Nous notons ici une décision par semaine au moins : le problème, deux options,
 - **Choix** : option B. L'optimisation coupe quatre sous-systèmes que la scène n'utilise pas : `NK_SS_SHADOW`, `NK_SS_POST_PROCESS`, `NK_SS_VFX`, `NK_SS_ANIMATION`.
 - **Raison** : c'est la seule mesure honnête possible sans retirer l'attente de la fenêtre, que le kit garde. Résultat : le deuxième œil coûte 0,365 ms (0,847 contre 0,482 ms) et l'optimisation fait passer les deux yeux de 0,847 à 0,555 ms (voir `MESURES.md`).
 
+### D4.3 — Comment mesurer la prédiction de pose
+
+- **Problème** : le minimum 3 demande la prédiction de pose active puis inactive, comparées, alors que l'application tourne sans casque et sans runtime XR.
+- **Option A** : simuler une prédiction à la main (ajout d'une vitesse au lacet) et comparer deux chiffres sans outil du kit.
+- **Option B** : utiliser l'outil NKXR du kit (`NkXrTimedPose::PredictAt`, vitesses angulaire et linéaire entre deux poses), avec une avance de 17 ms (une image à 60 Hz), activé par `--prediction`, et mesure du seul appel avec `NkChrono` dans les deux passes à 500 images.
+- **Choix** : option B, dans `src/piece/Prediction.h`.
+- **Raison** : l'outil du kit borne déjà l'extrapolation (100 ms) et fait le calcul de vitesse par quaternion ; le code d'application reste mince. Résultat le 24/12/2026 : 0,0072 ms de calcul par image, cadence inchangée dans le bruit (17,232 contre 17,281 ms).
+
 ## S2 — 7 au 13 décembre 2026
 
 ### D2.1 — Le mode de déplacement
