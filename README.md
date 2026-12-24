@@ -45,6 +45,10 @@ Une fenêtre de 1280 × 720 s'ouvre : l'image de l'œil gauche à gauche, celle 
 
 Les touches sont les suivantes : `W` et `S` avancent et reculent d'un cran de 50 cm, `A` et `D` font un pas de côté, `Q` et `E` tournent d'un cran de 45°, `ESPACE` prend ou pose l'objet le plus proche de la main, à 55 cm au plus. La souris fait tourner la tête et `ÉCHAP` ferme la fenêtre. Ces noms viennent de `NKEvent/NkKeyboardEvent.h` du kit (`NkKey::NK_W`, `NK_SPACE`, `NK_ESCAPE`).
 
+Un panneau lisible est posé sur le comptoir, face à l'entrée : il dit bonjour à Daniel et rappelle les touches. Un « ding » de caisse est placé au comptoir : il se joue au départ et à chaque prise ou pose, plus fort quand la tête s'approche.
+
+Pour mesurer (jalon 4), l'exécutable accepte `--images N`, `--mono` (un seul œil), `--vsync 0|1` et `--optim` (coupe ombres, post-traitement, effets et animation). Le fichier `cadence.txt` donne alors la cadence complète, le temps de rendu et le temps des yeux seuls.
+
 ## Ce que nous avons vérifié les 13 et 17 décembre 2026
 
 Sur notre poste de travail (nom `NAAMF`, Intel Core i7-11850H, NVIDIA RTX A3000 Laptop, Windows 11 Professionnel) :
@@ -55,7 +59,13 @@ Sur notre poste de travail (nom `NAAMF`, Intel Core i7-11850H, NVIDIA RTX A3000 
 - le rapport du programme donne 12 murs, 5 meubles, un écart de cotes de 0,00 cm, 5 articles et un écart pupillaire de 63 mm, réglable ;
 - sur les captures du 17 décembre, nous voyons la pièce, le comptoir, trois articles jaunes et le cube vert de la main ; les articles sont des cubes du kit posés aux dimensions de `assets/articles.txt`, pas des modèles 3D, donc ils ne se distinguent pas encore les uns des autres à l'écran (voir D2.2).
 
-Cette mesure ne dit pas tout : la synchronisation verticale est active, donc les 18,18 ms suivent le rythme de l'écran et non le coût réel du calcul. Nous la gardons comme point de départ pour le jalon 4.
+Cette mesure ne dit pas tout : la synchronisation verticale est active, donc les 18,18 ms suivent le rythme de l'écran et non le coût réel du calcul.
+
+## Jalon 4 — 24 décembre 2026
+
+Sur le même poste `NAAMF`, en Release, 500 images, tête fixe, sans synchronisation verticale : la cadence complète reste à ≈17 ms (attente de la fenêtre). Le travail de rendu seul donne : deux yeux 0,847 ms, un œil 0,482 ms (le deuxième œil coûte 0,365 ms) ; avec `--optim`, deux yeux 0,555 ms (0,292 ms gagnés, 34 %). Le détail des quatre passes est dans `MESURES.md`.
+
+Sur la capture d'écran de la fenêtre du 24 décembre, le panneau du comptoir affiche ses quatre lignes noires dans le bon sens sur chaque œil.
 
 ## Version du kit
 

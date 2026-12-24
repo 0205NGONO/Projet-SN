@@ -20,6 +20,24 @@ Nous notons ici une décision par semaine au moins : le problème, deux options,
 - **Choix** : option B.
 - **Raison** : nos mesures partent de l'entrée (« à 2,26 m de l'entrée », « à 79 cm de l'entrée »), et avec l'origine à l'entrée chaque cote se lit sans addition. C'est la façade qui porte les portes qui nous a décidées : deux portes de 1,56 m, un montant de 0,58 m et un retour de 1,12 m ne tiennent que sur les 5,90 m, pas sur les 3,70 m. Le mètre virtuel et les murs se vérifient ensuite directement en X, Y et Z.
 
+## S4 — 21 au 27 décembre 2026
+
+### D4.1 — Le panneau lisible et le son placé
+
+- **Problème** : au jalon 2, les cinq articles sont des cubes jaunes indiscernables et la scène ne dit pas quoi faire ; le minimum demande aussi un son placé dans la pièce.
+- **Option A** : charger un modèle 3D par article et écrire les consignes dans un menu 2D.
+- **Option B** : un tableau posé sur le comptoir, face à l'entrée, avec quatre lignes de texte ; le texte est dessiné par le kit pour chaque œil à partir d'un point du panneau. Un « ding » de caisse synthétisé par NKAudio est placé au comptoir et s'entend plus fort quand on s'en approche.
+- **Choix** : option B.
+- **Raison** : le tableau est dans la pièce, il bouge avec la vue et se lit de chaque œil ; aucun fichier de police ni de son n'est à déposer. Le panneau dit aussi les touches (`ESPACE`, `Q`, `E`, `W`, `S`). Le son est à la position de la caisse (2,95 m ; 1,10 m ; 2,45 m).
+
+### D4.2 — Comment mesurer la stéréo et l'optimisation
+
+- **Problème** : la cadence complète est fixée par l'attente de la fenêtre (≈17 ms) et ne montre ni le coût du deuxième œil ni le gain de l'optimisation.
+- **Option A** : conclure que la stéréo ne coûte rien et que l'optimisation ne sert à rien.
+- **Option B** : chronométrer le travail de rendu (`BeginFrame` à `Present`) et les rendus d'œil seuls, en quatre passes : `stereo`, `mono`, `stereo --optim`, `mono --optim`.
+- **Choix** : option B. L'optimisation coupe quatre sous-systèmes que la scène n'utilise pas : `NK_SS_SHADOW`, `NK_SS_POST_PROCESS`, `NK_SS_VFX`, `NK_SS_ANIMATION`.
+- **Raison** : c'est la seule mesure honnête possible sans retirer l'attente de la fenêtre, que le kit garde. Résultat : le deuxième œil coûte 0,365 ms (0,847 contre 0,482 ms) et l'optimisation fait passer les deux yeux de 0,847 à 0,555 ms (voir `MESURES.md`).
+
 ## S2 — 7 au 13 décembre 2026
 
 ### D2.1 — Le mode de déplacement
