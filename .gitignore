@@ -7,6 +7,7 @@ Resources/R3D/
 
 # Sorties de l'application (écrites à chaque passe de 500 images)
 cadence.txt
+arrangement.txt
 oeil-gauche.png
 oeil-droit.png
 logs/

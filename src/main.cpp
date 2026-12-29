@@ -7,11 +7,14 @@
 //           dans la pièce (au comptoir).
 // Jalon 4 : modes de mesure --mono (un seul œil), --vsync 0 (sans attente écran)
 //           et --optim (sous-systèmes inutiles coupés), pour comparer.
+// Jalon 5 : l'arrangement s'enregistre (F5) et se recharge (F9) dans
+//           arrangement.txt.
 //
 // Touches (noms à vérifier dans NKEvent/NkKeyboardEvent.h du kit) :
 // W / S : avancer / reculer     A / D : pas de côté
 // Q / E : tourner à gauche / à droite
 // ESPACE : prendre ou poser l'objet visé
+// F5 : enregistrer l'arrangement   F9 : recharger l'arrangement
 // ÉCHAP : fermer
 //
 // Arguments utiles pour les mesures (après le nom de l'exécutable) :
@@ -44,6 +47,7 @@
 #include "piece/Tete.h"
 #include "piece/Cadence.h"
 #include "piece/Prediction.h"
+#include "piece/Sauvegarde.h"
 #include "interaction/Articles.h"
 #include "interaction/Saisie.h"
 #include "interaction/Deplacement.h"
@@ -63,6 +67,7 @@ namespace {
 constexpr uint32 kEyeWidth = 640;
 constexpr uint32 kEyeHeight = 720;
 constexpr float32 kHauteurYeux = 1.65f;
+const char* kFichierArrangement = "arrangement.txt";
 
 NkVec3f VersNk(const Point3& p) {
     return {p.x, p.y, p.z};
@@ -456,6 +461,33 @@ int nkmain(const NkEntryState& state) {
                 case NkKey::NK_D: deplacement.Avancer(piece, 0.f, 1.f, dt); break;
                 case NkKey::NK_Q: deplacement.Tourner(-1); break;
                 case NkKey::NK_E: deplacement.Tourner(1); break;
+                case NkKey::NK_F5:
+                    if (saisie.tenu >= 0) {
+                        std::printf("garde refusee : posez d'abord l'article tenu (ESPACE)\n");
+                    } else if (EnregistrerArrangement(kFichierArrangement, etat.catalogue,
+                                                      etat.places, deplacement.position,
+                                                      deplacement.lacet)) {
+                        std::printf("arrangement enregistre : %s (%d articles, tete %.2f %.2f %.3f)\n",
+                                    kFichierArrangement, etat.catalogue.n,
+                                    deplacement.position.x, deplacement.position.z,
+                                    deplacement.lacet);
+                    } else {
+                        std::printf("garde impossible : %s\n", kFichierArrangement);
+                    }
+                    break;
+                case NkKey::NK_F9:
+                    if (RechargerArrangement(kFichierArrangement, piece, etat.catalogue,
+                                             etat.places, deplacement.position,
+                                             deplacement.lacet)) {
+                        saisie.tenu = -1;
+                        etat.tenu = -1;
+                        std::printf("arrangement recharge : %s (%d articles)\n",
+                                    kFichierArrangement, etat.catalogue.n);
+                    } else {
+                        std::printf("rechargement impossible : %s (absent ou incomplet)\n",
+                                    kFichierArrangement);
+                    }
+                    break;
                 case NkKey::NK_SPACE:
                     if (saisie.tenu < 0) {
                         if (saisie.Prendre(etat.catalogue, etat.places, tete.PositionMain())) {
