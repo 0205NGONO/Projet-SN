@@ -1,0 +1,9 @@
+Longueur de la pièce : 5.90m
+Largeur de la pièce : 3.70m
+Hauteur par rapport au sol : 3m
+Il y a trois étagère de 2.62m, 2.22m, 1.53m respectivement de la droite vers la gauche 
+Chaque rayon à 2.60m de Hauteur et à 1.03m du comptoir côté vendeur
+[Le comptoir est long de 2.54m, large de 46cm avec une hauteur de 1.10m. Il est à 2.26m de l'entrée
+Il y a deux portes identiques de 1.56m en largeur, 1.90m de hauteur avec une épaisseur de mur de 20cm. Chaque porte est à 1.12m du côté du mur et séparées entre elles d'un espace de 58cm
+La fenêtre est à 79cm de l'entrée gauche, mesure 90cm en longueur et 67cm en largeur et est à la même hauteur du plafond que les portes mais à 1m60 du sol
+La caisse de pain est longue de 1.38m au total, hauteur 1.30m, épaisseur 60cm pourla partie basse. La partie haute mesure 50cm de longueur, 47cm épaisseur au milieu et la côte est de 56cm. Elle est à 35cm du mur côté droit
