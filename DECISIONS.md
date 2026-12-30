@@ -79,3 +79,13 @@ Nous notons ici une décision par semaine au moins : le problème, deux options,
 - **Option B** : construire avec llvm-mingw 18, la chaîne du kit, et charger le kit par `useconfig`.
 - **Choix** : option B, llvm-mingw 18.1.8, qui était déjà sur le poste.
 - **Raison** : l'option A échoue sur `std::__1::bad_function_call` défini deux fois, parce que les archives du kit portent déjà une partie de libc++ ; elle ne donne de toute façon pas la même bibliothèque que le kit. L'option B donne le compilateur du constructeur du kit, donc les mêmes symboles. Comme notre Jenga 2.8.2 ne connaît pas `loadkit()`, le fichier de projet appelle `useconfig("Resources/R3D/R3D.jenga")`, la forme que le kit documente pour les Jenga plus anciens.
+
+## S5 — 28 décembre 2026 au 3 janvier 2027
+
+### D5.1 — Comment garder et recharger l'arrangement
+
+- **Problème** : au jalon 5, la pièce doit se garder et se recharger. Il faut retrouver les articles à leur place et la tête à sa position, sans dépendre d'une manipulation compliquée pour un enfant de neuf ans.
+- **Option A** : un fichier binaire propre à l'application, avec un numéro de version.
+- **Option B** : un fichier texte `arrangement.txt` à la racine, une ligne par article (`article;nom;x_m;y_m;z_m`) puis une ligne pour la tête (`tete;x_m;z_m;lacet_rad`), enregistré par `F5` et rechargé par `F9`.
+- **Choix** : option B, dans `src/piece/Sauvegarde.h`.
+- **Raison** : le texte se lit et se corrige à la main, comme `assets/articles.txt` dont il reprend le séparateur point-virgule, et il ne demande aucune bibliothèque. Les règles protègent l'enfant : `F5` est refusé si un article est encore tenu en main, `F9` vide la main, et un fichier absent, incomplet ou qui porte un nom d'article inconnu ne change rien. Au rechargement, les positions sont ramenées dans les murs si elles en sortent. Le fichier est ignoré par Git, car c'est une donnée de jeu et non un livrable.

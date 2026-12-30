@@ -43,9 +43,9 @@ Build\Bin\Release-Windows\VR11\VR11.exe
 
 Une fenêtre de 1280 × 720 s'ouvre : l'image de l'œil gauche à gauche, celle de l'œil droit à droite. L'application mesure ses 500 premières images, écrit `cadence.txt`, `oeil-gauche.png` et `oeil-droit.png`, puis se ferme toute seule. Si on appuie sur `ÉCHAP` avant la fin, elle s'arrête plus tôt et le rapport dit que la passe est incomplète.
 
-Les touches sont les suivantes : `W` et `S` avancent et reculent d'un cran de 50 cm, `A` et `D` font un pas de côté, `Q` et `E` tournent d'un cran de 45°, `ESPACE` prend ou pose l'objet le plus proche de la main, à 55 cm au plus. La souris fait tourner la tête et `ÉCHAP` ferme la fenêtre. Ces noms viennent de `NKEvent/NkKeyboardEvent.h` du kit (`NkKey::NK_W`, `NK_SPACE`, `NK_ESCAPE`).
+Les touches sont les suivantes : `W` et `S` avancent et reculent d'un cran de 50 cm, `A` et `D` font un pas de côté, `Q` et `E` tournent d'un cran de 45°, `ESPACE` prend ou pose l'objet le plus proche de la main, à 55 cm au plus. `F5` enregistre l'arrangement et `F9` le recharge. La souris fait tourner la tête et `ÉCHAP` ferme la fenêtre. Ces noms viennent de `NKEvent/NkKeyboardEvent.h` du kit (`NkKey::NK_W`, `NK_SPACE`, `NK_F5`, `NK_F9`, `NK_ESCAPE`).
 
-Un panneau lisible est posé sur le comptoir, face à l'entrée : il dit bonjour à Daniel et rappelle les touches. Un « ding » de caisse est placé au comptoir : il se joue au départ et à chaque prise ou pose, plus fort quand la tête s'approche.
+Un panneau lisible est posé sur le comptoir, face à l'entrée : il dit bonjour à Daniel et rappelle les touches, dont `F5` et `F9`. Un « ding » de caisse est placé au comptoir : il se joue au départ et à chaque prise ou pose, plus fort quand la tête s'approche.
 
 Pour mesurer, l'exécutable accepte `--images N`, `--mono` (un seul œil), `--vsync 0|1`, `--optim` (coupe ombres, post-traitement, effets et animation) et `--prediction` (prédiction de pose active, 17 ms d'avance avec NKXR). Le fichier `cadence.txt` donne alors la cadence complète, le temps de rendu, le temps des yeux seuls et le temps du calcul de la prédiction.
 
@@ -69,10 +69,30 @@ Sur la capture d'écran de la fenêtre du 24 décembre, le panneau du comptoir a
 
 Prédiction de pose (minimum 3), mesurée le même jour sur le même poste, 500 images, tête fixe, sans synchronisation verticale : la passe active (`--prediction`) coûte 0,0072 ms de calcul par image et donne 17,232 ms de cadence contre 17,281 ms pour la passe inactive. La cadence ne change pas ; le détail est dans `MESURES.md`.
 
+## Jalon 5 — 30 décembre 2026
+
+L'arrangement se garde et se recharge dans un fichier texte `arrangement.txt`, à la racine du dossier de lancement (ignoré par Git). Le module est `src/piece/Sauvegarde.h`.
+
+- `F5` enregistre. Si un article est encore tenu en main, l'enregistrement est refusé et le rapport le dit : il faut d'abord le poser avec `ESPACE`.
+- `F9` recharge. La main est vidée et les articles reprennent leur place enregistrée, la tête sa position et son lacet.
+- Un fichier absent, incomplet, ou qui porte un nom d'article inconnu ne change rien : l'état en cours reste tel quel.
+
+Le format du fichier, une ligne par article puis la tête, séparé par des points-virgules :
+
+```
+# Arrangement VR-11 : article;nom;x_m;y_m;z_m puis tete;x_m;z_m;lacet_rad
+article;baguette;1.200;0.850;3.100
+tete;2.950;2.500;3.141593
+```
+
+Les positions sont en mètres dans le repère de la pièce (voir `DECISIONS.md`, D1.2), le lacet en radians. Les noms sont ceux de `assets/articles.txt`. Au rechargement, les positions sont ramenées dans les murs si elles en sortent.
+
+Vérification datée du 30 décembre 2026 sur le poste `NAAMF` : la construction Release passe, l'application se lance et se ferme seule ; l'enregistrement puis le rechargement rendent le même arrangement, et les fichiers absent, incomplet ou avec un nom inconnu sont refusés sans rien changer. Le détail est dans `MESURES.md`. Les touches `F5` et `F9` n'ont pas encore été essayées dans la fenêtre.
+
 ## Version du kit
 
 R3D **1.1.0** (NKXR + NKRenderer + NKRHI + NKAudio, publié le 11 décembre 2026, fabriqué avec Jenga 2.12.1, clang 18 et libc++).
 
 ## Vidéo
 
-À ajouter en semaine 6 (jalon 6).
+À ajouter en semaine 6 (jalon 6), avec le paquet et `docs/ESSAI.md`.

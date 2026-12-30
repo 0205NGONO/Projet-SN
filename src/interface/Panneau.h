@@ -1,7 +1,7 @@
 #pragma once
 // Le panneau lisible de l'épicerie (jalon 3).
 // Le panneau est un tableau posé sur le comptoir, face à l'entrée. Il dit à
-// Daniel ce qu'il doit faire et quelles touches utiliser.
+// Daniel ce qu'il doit faire et quelles touches utiliser (jalon 5 : F5 et F9).
 // Le texte est projeté depuis un point du panneau vers chaque œil : il reste
 // donc collé au panneau quand la tête tourne ou avance.
 
@@ -27,12 +27,13 @@ struct Panneau {
 
     // Lignes du panneau, de haut en bas. Pas d'accents : la police par défaut
     // du kit ne les garantit pas.
-    static const int NbLignes = 4;
+    static const int NbLignes = 5;
     const char* lignes[NbLignes] = {
         "BONJOUR DANIEL !",
         "Fais tes courses avec la liste.",
         "ESPACE : prendre ou poser",
         "Q / E : tourner   W / S : avancer",
+        "F5 : garder   F9 : recharger",
     };
 
     // Position dans la pièce du début d'une ligne, en mètres.

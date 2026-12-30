@@ -53,6 +53,30 @@ Même machine et même build Release que le jalon 4 (poste `NAAMF` : Intel Core 
 - **Ce qu'elle change à la cadence** : rien de visible. La passe active donne 17,232 ms contre 17,281 ms pour l'inactive, soit 0,049 ms d'écart, dans le bruit des passes (la passe inactive de ce jour est à 0,08 ms de la passe `stereo` du jalon 4). La cadence complète reste fixée par l'attente de la fenêtre (≈17 ms).
 - **Ce que cette mesure ne dit pas** : le protocole garde la tête fixe, donc la vitesse est nulle et la pose prédite est égale à la pose mesurée. La passe mesure le coût du calcul et montre que la cadence ne bouge pas ; l'effet d'avance sur l'image (17 ms) se voit à la souris quand la tête tourne, mais nous ne l'avons pas mesuré en mouvement. Les deux journaux bruts sont gardés dans `logs/` et les valeurs sont dans `cadence.txt`.
 
+## Jalon 5 — vérification de l'enregistrement et du rechargement (30/12/2026, poste `NAAMF`)
+
+Ce n'est pas une mesure de cadence, mais une vérification de fonctionnement, faite le 30/12/2026 sur le poste `NAAMF` (Intel Core i7-11850H, Intel UHD Graphics + NVIDIA RTX A3000 Laptop, Windows 11 Professionnel), avec llvm-mingw 18 et Jenga 2.8.2.
+
+**Construction.** `jenga build --config Release` : 1 fichier source, compilé 1 sur 1, 0 erreur, lien fait, `VR11.exe` écrit en 13,02 s (13,99 s en tout).
+
+**Enregistrer puis recharger.** Un petit programme de vérification, compilé à part et non livré, appelle `EnregistrerArrangement` puis `RechargerArrangement` de `src/piece/Sauvegarde.h` avec le catalogue de `assets/articles.txt` (5 articles) après avoir décalé un article de 50 cm et donné une position et un lacet de tête. Résultat du 30/12/2026 :
+
+```
+articles=5 save=1 load=1 same=1 absent_refuse=1 intact=1 incomplet_refuse=1 inconnu_refuse=1
+```
+
+- `save=1` : le fichier `arrangement_essai.txt` est écrit, avec l'en-tête en commentaire, cinq lignes `article;` et une ligne `tete;`.
+- `same=1` et `load=1` : après rechargement, les cinq positions des articles, la position de la tête et le lacet (0,750 rad) sont les mêmes qu'à l'écriture, au millimètre et au dix-millième de radian près.
+- `absent_refuse=1` et `intact=1` : un fichier absent est refusé et l'état en cours n'est pas modifié.
+- `incomplet_refuse=1` : un fichier avec un seul article et sans ligne `tete;` est refusé.
+- `inconnu_refuse=1` : un fichier qui porte un nom d'article inconnu est refusé.
+
+Code de sortie du programme de vérification : 0.
+
+**Lancement de l'application.** `VR11.exe --images 20 --vsync 0` sur le même poste : code de sortie 0, rapport complet (5 articles, écart pupillaire 63 mm, moteur audio prêt, `cadence.txt` écrit : 20 images, moyenne 28,556 ms). Vingt images ne suffisent pas pour une mesure de cadence (les premières images portent le démarrage), donc ce chiffre n'est pas reporté dans le tableau du haut. Une passe de 500 images sur le build du 30/12 n'a pas été faite.
+
+**Ce que cette vérification ne dit pas.** Les touches `F5` et `F9` n'ont pas été appuyées dans la fenêtre : le code de touche est écrit dans `src/main.cpp` et vérifié à la compilation (`NkKey::NK_F5`, `NkKey::NK_F9`), et la logique d'enregistrement et de rechargement est vérifiée par le programme ci-dessus. La 5e ligne du panneau n'a pas été vue non plus dans une nouvelle capture d'écran le 30/12.
+
 ## Ce que la mesure du 13/12/2026 dit, et ce qu'elle ne dit pas
 
 - La fenêtre est en synchronisation verticale (`vsync = true` dans `src/main.cpp`). Les 18,18 ms suivent donc le rythme de l'écran, pas le coût du calcul. Nous gardons cette valeur comme référence pour le jalon 4, sans en tirer de conclusion sur les 90 images par seconde.
