@@ -87,7 +87,9 @@ tete;2.950;2.500;3.141593
 
 Les positions sont en mètres dans le repère de la pièce (voir `DECISIONS.md`, D1.2), le lacet en radians. Les noms sont ceux de `assets/articles.txt`. Au rechargement, les positions sont ramenées dans les murs si elles en sortent.
 
-Vérification datée du 30 décembre 2026 sur le poste `NAAMF` : la construction Release passe, l'application se lance et se ferme seule ; l'enregistrement puis le rechargement rendent le même arrangement, et les fichiers absent, incomplet ou avec un nom inconnu sont refusés sans rien changer. Le détail est dans `MESURES.md`. Les touches `F5` et `F9` n'ont pas encore été essayées dans la fenêtre.
+Vérification datée du 30 décembre 2026 sur le poste `NAAMF` : la construction Release passe, l'application se lance et se ferme seule ; l'enregistrement puis le rechargement rendent le même arrangement, et les fichiers absent, incomplet ou avec un nom inconnu sont refusés sans rien changer. Le détail est dans `MESURES.md`.
+
+Les touches ont aussi été essayées dans la fenêtre le 30 décembre 2026, même poste, même build Release : `F5` écrit `arrangement.txt` (5 articles et la tête), `F9` recharge un arrangement préparé (tête remise à 1,20 m ; 3,00 m), et `F5` avec un article en main est refusé (`garde refusee : posez d'abord l'article tenu (ESPACE)`) sans réécrire le fichier.
 
 ## Version du kit
 

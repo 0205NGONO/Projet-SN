@@ -75,7 +75,20 @@ Code de sortie du programme de vérification : 0.
 
 **Lancement de l'application.** `VR11.exe --images 20 --vsync 0` sur le même poste : code de sortie 0, rapport complet (5 articles, écart pupillaire 63 mm, moteur audio prêt, `cadence.txt` écrit : 20 images, moyenne 28,556 ms). Vingt images ne suffisent pas pour une mesure de cadence (les premières images portent le démarrage), donc ce chiffre n'est pas reporté dans le tableau du haut. Une passe de 500 images sur le build du 30/12 n'a pas été faite.
 
-**Ce que cette vérification ne dit pas.** Les touches `F5` et `F9` n'ont pas été appuyées dans la fenêtre : le code de touche est écrit dans `src/main.cpp` et vérifié à la compilation (`NkKey::NK_F5`, `NkKey::NK_F9`), et la logique d'enregistrement et de rechargement est vérifiée par le programme ci-dessus. La 5e ligne du panneau n'a pas été vue non plus dans une nouvelle capture d'écran le 30/12.
+**Essai des touches dans la fenêtre et capture du panneau (30/12/2026, même poste).** L'application est lancée depuis la racine (`VR11.exe --images 50000 --vsync 0`), puis arrêtée avec `ÉCHAP`. Les touches sont appuyées dans la fenêtre.
+
+- **Capture du panneau.** Sur la capture de la fenêtre du 30/12, le panneau montre ses cinq lignes noires dans le bon sens sur les deux yeux. La 5e ligne, « F5 : garder   F9 : recharger », est lisible. La capture est gardée dans `logs/jalon5-capture-panneau-5-lignes.png` (dossier ignoré par Git).
+- **`F5`.** Le rapport affiche `arrangement enregistre : arrangement.txt (5 articles, tete 2.95 0.80 ...)` et le fichier `arrangement.txt` est écrit à la racine, avec cinq lignes `article;` et une ligne `tete;`.
+- **`F9`.** Un `arrangement.txt` préparé avant le lancement avec `tete;1.200;3.000;0.500000` est relu : le rapport affiche `arrangement recharge : arrangement.txt (5 articles)`, puis un `F5` réécrit `tete 1.20 3.00`. La position de la tête est donc bien revenue à celle du fichier. Le journal complet de cet essai est dans `logs/jalon5-fenetre-5.txt`.
+- **Ce que cet essai ne dit pas.** Le lacet de la tête a changé pendant l'essai (la fenêtre capte la souris), donc le lacet relu n'a pas été comparé à l'identique ; seuls la position x, z et les articles l'ont été.
+
+**`F5` avec un article en main dans la fenêtre (30/12/2026, même poste).** Même build Release, lancé depuis la racine (`VR11.exe --images 50000 --vsync 0`) et arrêté avec `ÉCHAP`. La fenêtre capte la souris et reçoit le clavier réel : pendant les essais, des appuis involontaires (`F5`, `W`, `S`, `Q`, `E`, `ESPACE`) et des mouvements de souris arrivent dans la fenêtre et faussent un essai en fenêtre active. Pour cette passe, la fenêtre est donc réduite pendant l'envoi des touches, puis restaurée pour la capture.
+
+- **Préparation.** Un `arrangement.txt` est écrit à la racine pendant que l'application tourne : les cinq articles sont placés au même point que la tête (`2.950;1.470;0.800`), donc toujours à 40 cm de la main quelle que soit l'orientation, et la tête est à `2.950;0.800;3.141593`. Une copie est gardée dans `logs/arrangement-refus-prepare.txt`. Le fichier est resté identique pendant 3 s avant l'envoi des touches.
+- **`F9` puis `ESPACE`.** Le rapport affiche `arrangement recharge : arrangement.txt (5 articles)`, puis `prise : savon`. Un article est donc bien en main.
+- **`F5`.** Le rapport affiche quatre fois `garde refusee : posez d'abord l'article tenu (ESPACE)`. Aucune ligne `arrangement enregistre` n'apparaît après la prise, et le fichier `arrangement.txt` reste identique octet pour octet à la copie de préparation : il n'est pas réécrit.
+- **Journal.** `logs/jalon5-fenetre-refus-4.txt` (dossier ignoré par Git). Les essais précédents du même jour (`logs/jalon5-fenetre-refus-1..3.txt`) ne sont pas retenus : des appuis involontaires y ont réécrit `arrangement.txt` avant ou après la prise.
+- **Limite.** L'article tenu n'a pas été posé après le refus ; un `F5` main vide avait déjà été vérifié le même jour (§ ci-dessus).
 
 ## Ce que la mesure du 13/12/2026 dit, et ce qu'elle ne dit pas
 
